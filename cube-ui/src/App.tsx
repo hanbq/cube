@@ -6,6 +6,7 @@ import Register from './pages/Register'
 import Home from './pages/home/Home'
 import { generateDynamicRoutes } from './components/DynamicRoutes'
 import { useMenuStore } from './store/menuStore'
+import { useAuthStore } from './store/authStore'
 import { userMenuService } from './services/userMenuService'
 import { useEffect } from 'react'
 import { I18nextProvider } from 'react-i18next'
@@ -29,14 +30,16 @@ const LoadingPlaceholder = () => (
 );
 
 function App() {
-  const { flatMenus, initialized, setMenus, setLoading, setError } = useMenuStore();
+  const { flatMenus, initialized, setMenus, setLoading, setError, clearMenus } = useMenuStore();
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
 
   // 加载菜单数据
   useEffect(() => {
     const loadMenus = async () => {
       // 检查 token，确保有效
       const token = localStorage.getItem('token');
-      if (!token) {
+      if (!isAuthenticated || !token) {
+        clearMenus();
         return;
       }
 
@@ -54,7 +57,7 @@ function App() {
     };
 
     loadMenus();
-  }, [setMenus, setLoading, setError]);
+  }, [isAuthenticated, setMenus, setLoading, setError, clearMenus]);
 
   // 检查是否有 token 来决定默认路由
   const getDefaultRoute = () => {

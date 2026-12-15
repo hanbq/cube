@@ -84,6 +84,7 @@ export default {
       usernameError: '用户名至少需要3个字符',
       passwordError: '密码至少需要6个字符',
       registerSuccess: '注册成功！',
+      registerSuccessMessage: '您的账户已创建成功，现在可以登录了。',
       registerError: '注册失败，请重试',
       usernameExistsError: '用户名已存在',
       emailExistsError: '邮箱已被注册',

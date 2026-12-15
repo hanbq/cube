@@ -84,6 +84,7 @@ export default {
       usernameError: 'Username must be at least 3 characters',
       passwordError: 'Password must be at least 6 characters',
       registerSuccess: 'Registration successful!',
+      registerSuccessMessage: 'Your account has been created successfully. You can now sign in.',
       registerError: 'Registration failed, please try again',
       usernameExistsError: 'Username already exists',
       emailExistsError: 'Email already registered',

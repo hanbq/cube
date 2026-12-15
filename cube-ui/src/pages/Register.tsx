@@ -177,7 +177,7 @@ export default function Register() {
           </Typography>
           
           <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
-            您的账户已创建成功，现在可以登录了。
+            {t?.('register.registerSuccessMessage')}
           </Typography>
           
           <Button

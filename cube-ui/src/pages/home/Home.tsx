@@ -5,11 +5,13 @@ import Menu from './Menu';
 import { Box } from '@mui/material';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { authService } from '../../services/authService';
+import { useAuthStore } from '../../store/authStore';
 
 interface HomeProps {
   navigate?: (path: string) => void;
   currentPath?: string;
   userName?: string;
+  clearAuth?: () => void;
 }
 
 class HomeClass extends React.Component<HomeProps> {
@@ -17,16 +19,11 @@ class HomeClass extends React.Component<HomeProps> {
     try {
       // 调用后端 logout 接口并清除本地存储
       await authService.logout();
-      // 跳转到登录页
-      if (this.props.navigate) {
-        this.props.navigate('/login');
-      }
     } catch (error) {
       console.error('退出登录失败:', error);
-      // 即使出错也跳转到登录页（因为 authService.logout 已经清除了本地存储）
-      if (this.props.navigate) {
-        this.props.navigate('/login');
-      }
+    } finally {
+      this.props.clearAuth?.();
+      this.props.navigate?.('/login');
     }
   };
 
@@ -84,6 +81,7 @@ class HomeClass extends React.Component<HomeProps> {
 export default function Home() {
   const navigate = useNavigate();
   const location = useLocation();
+  const clearAuth = useAuthStore((state) => state.clearAuth);
   const [userName, setUserName] = React.useState<string>('');
 
   // 检查认证状态并获取用户信息
@@ -114,6 +112,7 @@ export default function Home() {
       navigate={navigate}
       currentPath={location.pathname}
       userName={userName}
+      clearAuth={clearAuth}
     />
   );
 }

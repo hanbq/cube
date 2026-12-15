@@ -288,7 +288,6 @@ export default function UserManagement() {
 
   return (
     <Box sx={{ 
-      m: -3, 
       height: '100%', 
       display: 'flex', 
       flexDirection: 'column' 
@@ -559,19 +558,7 @@ export default function UserManagement() {
                 <MenuItem value={USER_STATUS.INACTIVE}>{t('userManagement.inactive')}</MenuItem>
               </Select>
             </FormControl>
-            <FormControl fullWidth>
-              <InputLabel>{t('userManagement.isSuperAdmin')}</InputLabel>
-              <Select
-                value={formData.isSuperAdmin ? 'true' : 'false'}
-                label={t('userManagement.isSuperAdmin')}
-                onChange={(e) =>
-                  setFormData({ ...formData, isSuperAdmin: e.target.value === 'true' })
-                }
-              >
-                <MenuItem value="false">{t('userManagement.no')}</MenuItem>
-                <MenuItem value="true">{t('userManagement.yes')}</MenuItem>
-              </Select>
-            </FormControl>
+           
           </Stack>
         </DialogContent>
         <DialogActions>
