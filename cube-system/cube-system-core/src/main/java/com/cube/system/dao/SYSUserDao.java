@@ -34,8 +34,8 @@ public class SYSUserDao {
 
     private static final String INSERT_SQL =
             "INSERT INTO " + TABLE_NAME +
-            " (username, password, description, email, status, is_super_admin, created_time, created_by, updated_time, updated_by, deleted) " +
-            " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            " (username, password, description, email, status, created_time, created_by, updated_time, updated_by, deleted) " +
+            " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
     private static final String UPDATE_SQL =
             "UPDATE " + TABLE_NAME +
