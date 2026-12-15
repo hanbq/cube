@@ -11,6 +11,7 @@ import com.cube.system.dao.SYSUserDao;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 import java.util.List;
 import java.util.Optional;
@@ -41,6 +42,7 @@ public class SYSUserService {
      * @param user 用户对象
      */
     public void createUser(SYSUser user) {
+        
         // 验证用户名是否已存在
         if (user.getUsername() != null && userDao.findByUserName(user.getUsername()).isPresent()) {
             throw new DataException("Username already exists: " + user.getUsername());
@@ -50,6 +52,10 @@ public class SYSUserService {
         if (user.getEmail() != null && userDao.findByEmail(user.getEmail()).isPresent()) {
             throw new DataException("Email already exists: " + user.getEmail());
         }
+
+        user.setIsSuperAdmin(false);
+
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
 
         userDao.insert(user);
     }
@@ -61,6 +67,9 @@ public class SYSUserService {
      * @return 是否更新成功
      */
     public boolean updateUser(SYSUser user) {
+        if(StringUtils.hasLength(user.getPassword())){
+            user.setPassword(passwordEncoder.encode(user.getPassword()));
+        }
         return userDao.update(user) > 0;
     }
 
